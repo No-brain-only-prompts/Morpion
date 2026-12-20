@@ -99,9 +99,9 @@ void jeu_joueur(void) {
     int x, y;
     int tour = 1;
     printf("Nom du premier joueur : ");
-    scanf("%29s", Joueur_1.nom);
+    demander_nom(Joueur_1.nom);
     printf("Nom du second joueur : ");
-    scanf("%29s", Joueur_2.nom);
+    demander_nom(Joueur_2.nom);
     int random = rand() % 2;
     if (random == 0) {
         Joueur_1.caractere = 'X';
@@ -166,7 +166,7 @@ void jeu_ia(void) {
     char grille[3][3];
     int x, y;
     printf("Entrez votre nom : ");
-    scanf("%29s", Joueur_1.nom);
+    demander_nom(Joueur_1.nom);
     Joueur_1.caractere = 'X';
     IA.caractere = 'O';
     printf("%s jouera avec X\n", Joueur_1.nom);
