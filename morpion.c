@@ -222,7 +222,7 @@ void jeu_joueur(void) {
 }
 
 
-void jeu_ia(void) {
+void jeu_ia(int difficulte) {
     struct Joueur Joueur_1;
     struct Joueur IA;
     char grille[3][3];
