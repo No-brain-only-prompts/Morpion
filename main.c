@@ -34,9 +34,9 @@ int main(void) {
             break;
         case 2: {
             int difficulte;
-            printf("\nChoisissez la difficulte :\n");
+            printf("Choisissez la difficulte :\n\n");
             printf("1. Facile\n");
-            printf("2. Moyen\n");
+            printf("2. Moyen\n\n");
             printf("Votre choix : ");
             while (scanf("%d", &difficulte) != 1 ||
                    difficulte < 1 || difficulte > 2) {
