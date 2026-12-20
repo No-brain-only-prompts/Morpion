@@ -6,20 +6,23 @@
 int main(void) {
     int choix;
     srand(time(NULL));
-    printf("Bienvenue sur Tic Tac Toe!\n\n");
-    printf("1. Joueur contre joueur\n");
-    printf("2. Joueur contre IA\n");
-    printf("3. Quitter\n");
-    printf("\nEntrez votre choix : ");
-    scanf("%d", &choix);
-    while (choix < 1 || choix > 3) {
-        printf("Choix invalide ! Veuillez reessayer.\n");
+    do {
+        printf("Bienvenue sur Tic Tac Toe!\n");
         printf("1. Joueur contre joueur\n");
         printf("2. Joueur contre IA\n");
         printf("3. Quitter\n");
-        printf("\nEntrez votre choix : ");
-        scanf("%d", &choix);
-    }
+        printf("Entrez votre choix : ");
+
+        if (scanf("%d", &choix) != 1) {
+            printf("Erreur ! Veuillez entrer un nombre.\n\n");
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
+            choix = 0;
+        }
+        else if (choix < 1 || choix > 3) {
+            printf("Choix invalide !\n");
+        }
+    } while (choix < 1 || choix > 3);
     switch (choix) {
         case 1:
             jeu_joueur();
