@@ -7,10 +7,10 @@ int main(void) {
     int choix;
     srand(time(NULL));
     do {
-        printf("Bienvenue sur Tic Tac Toe!\n");
+        printf("Bienvenue sur Tic Tac Toe!\n\n");
         printf("1. Joueur contre joueur\n");
         printf("2. Joueur contre IA\n");
-        printf("3. Quitter\n");
+        printf("3. Quitter\n\n");
         printf("Entrez votre choix : ");
 
         if (scanf("%d", &choix) != 1) {
