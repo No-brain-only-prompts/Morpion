@@ -259,9 +259,17 @@ void jeu_ia(int difficulte) {
             break;
         }
         printf("L'IA joue...\n");
-        int position = choisir_coup_ia(grille);
-        x = position % 3;
-        y = position / 3;
+        if (difficulte == 1) {
+            do {
+                x = rand() % 3;
+                y = rand() % 3;
+            } while (grille[y][x] != '.');
+        }
+        else {
+            int position = choisir_coup_ia(grille);
+            x = position % 3;
+            y = position / 3;
+        }
         grille[y][x] = IA.caractere;
         printf("L'IA a joue en X = %d, Y = %d\n", x + 1, y + 1);
         if (verifier_victoire(grille, IA.caractere)) {
