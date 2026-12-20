@@ -106,6 +106,54 @@ int verifier_victoire(char grille[3][3], char caractere) {
 }
 
 
+int choisir_coup_ia(char grille[3][3]) {
+    int x, y;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (grille[i][j] == '.') {
+                grille[i][j] = 'O';
+                if (verifier_victoire(grille, 'O')) {
+                    grille[i][j] = '.';
+                    return i * 3 + j;
+                }
+                grille[i][j] = '.';
+            }
+        }
+    }
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (grille[i][j] == '.') {
+                grille[i][j] = 'X';
+
+                if (verifier_victoire(grille, 'X')) {
+                    grille[i][j] = '.';
+                    return i * 3 + j;
+                }
+
+                grille[i][j] = '.';
+            }
+        }
+    }
+    if (grille[1][1] == '.') {
+        return 4;
+    }
+    int coins[] = {0, 2, 6, 8};
+    for (int i = 0; i < 4; i++) {
+        int position = rand() % 4;
+        x = coins[position] % 3;
+        y = coins[position] / 3;
+        if (grille[y][x] == '.') {
+            return y * 3 + x;
+        }
+    }
+    do {
+        x = rand() % 3;
+        y = rand() % 3;
+    } while (grille[y][x] != '.');
+    return y * 3 + x;
+}
+
+
 void jeu_joueur(void) {
     struct Joueur Joueur_1;
     struct Joueur Joueur_2;
