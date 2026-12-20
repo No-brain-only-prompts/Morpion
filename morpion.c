@@ -66,32 +66,152 @@ void demander_coordonnees(int *x, int *y) {
 
 
 int verifier_victoire(char grille[3][3], char caractere) {
-
     for (int i = 0; i < 3; i++) {
         if (grille[i][0] == caractere &&
             grille[i][1] == caractere &&
             grille[i][2] == caractere) {
             return 1;
             }
-
         if (grille[0][i] == caractere &&
             grille[1][i] == caractere &&
             grille[2][i] == caractere) {
             return 1;
             }
     }
-
     if (grille[0][0] == caractere &&
         grille[1][1] == caractere &&
         grille[2][2] == caractere) {
         return 1;
         }
-
     if (grille[0][2] == caractere &&
         grille[1][1] == caractere &&
         grille[2][0] == caractere) {
         return 1;
         }
-
     return 0;
+}
+
+
+void jeu_joueur(void) {
+    struct Joueur Joueur_1;
+    struct Joueur Joueur_2;
+    char grille[3][3];
+    int x, y;
+    int tour = 1;
+    printf("Nom du premier joueur : ");
+    scanf("%29s", Joueur_1.nom);
+    printf("Nom du second joueur : ");
+    scanf("%29s", Joueur_2.nom);
+    int random = rand() % 2;
+    if (random == 0) {
+        Joueur_1.caractere = 'X';
+        Joueur_2.caractere = 'O';
+    }
+    else {
+        Joueur_1.caractere = 'O';
+        Joueur_2.caractere = 'X';
+    }
+    printf("%s jouera avec %c\n", Joueur_1.nom, Joueur_1.caractere);
+    printf("%s jouera avec %c\n", Joueur_2.nom, Joueur_2.caractere);
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            grille[i][j] = '.';
+        }
+    }
+    while (1) {
+        afficher_tableau(grille);
+        if (tour == 1) {
+            printf("Tour de %s (%c)\n", Joueur_1.nom, Joueur_1.caractere);
+        }
+        else {
+            printf("Tour de %s (%c)\n", Joueur_2.nom, Joueur_2.caractere);
+        }
+        do {
+            demander_coordonnees(&x, &y);
+            if (grille[y-1][x-1] != '.') {
+                printf("Cette case est deja occupee !\n");
+            }
+        } while (grille[y-1][x-1] != '.');
+        if (tour == 1) {
+            grille[y-1][x-1] = Joueur_1.caractere;
+
+            if (verifier_victoire(grille, Joueur_1.caractere)) {
+                afficher_tableau(grille);
+                printf("%s a gagne !\n", Joueur_1.nom);
+                break;
+            }
+            tour = 2;
+        }
+        else {
+            grille[y-1][x-1] = Joueur_2.caractere;
+            if (verifier_victoire(grille, Joueur_2.caractere)) {
+                afficher_tableau(grille);
+                printf("%s a gagne !\n", Joueur_2.nom);
+                break;
+            }
+            tour = 1;
+        }
+        if (tableau_plein(grille)) {
+            afficher_tableau(grille);
+            printf("Match nul !\n");
+            break;
+        }
+    }
+}
+
+
+void jeu_ia(void) {
+    struct Joueur Joueur_1;
+    struct Joueur IA;
+    char grille[3][3];
+    int x, y;
+    printf("Entrez votre nom : ");
+    scanf("%29s", Joueur_1.nom);
+    Joueur_1.caractere = 'X';
+    IA.caractere = 'O';
+    printf("%s jouera avec X\n", Joueur_1.nom);
+    printf("L'IA jouera avec O\n");
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            grille[i][j] = '.';
+        }
+    }
+    while (1) {
+        afficher_tableau(grille);
+        printf("Tour de %s (%c)\n", Joueur_1.nom, Joueur_1.caractere);
+        do {
+            demander_coordonnees(&x, &y);
+            if (grille[y-1][x-1] != '.') {
+                printf("Cette case est deja occupee !\n");
+            }
+        } while (grille[y-1][x-1] != '.');
+        grille[y-1][x-1] = Joueur_1.caractere;
+        if (verifier_victoire(grille, Joueur_1.caractere)) {
+            afficher_tableau(grille);
+            printf("%s a gagne !\n", Joueur_1.nom);
+            break;
+        }
+        if (tableau_plein(grille)) {
+            afficher_tableau(grille);
+            printf("Match nul !\n");
+            break;
+        }
+        printf("L'IA joue...\n");
+        do {
+            x = rand() % 3;
+            y = rand() % 3;
+        } while (grille[y][x] != '.');
+        grille[y][x] = IA.caractere;
+        printf("L'IA a joue en X = %d, Y = %d\n", x + 1, y + 1);
+        if (verifier_victoire(grille, IA.caractere)) {
+            afficher_tableau(grille);
+            printf("L'IA a gagne !\n");
+            break;
+        }
+        if (tableau_plein(grille)) {
+            afficher_tableau(grille);
+            printf("Match nul !\n");
+            break;
+        }
+    }
 }
