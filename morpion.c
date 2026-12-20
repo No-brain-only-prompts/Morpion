@@ -28,7 +28,15 @@ void afficher_tableau(char grille[3][3]) {
         printf("       +---------+---------+---------+\n");
         printf("Y = %d  ", i + 1);
         for (int j = 0; j < 3; j++) {
-            printf("|    %c    ", grille[i][j]);
+            if (grille[i][j] == 'X') {
+                printf("|    \033[31mX\033[0m    ");
+            }
+            else if (grille[i][j] == 'O') {
+                printf("|    \033[34mO\033[0m    ");
+            }
+            else {
+                printf("|    .    ");
+            }
         }
         printf("|\n");
     }
