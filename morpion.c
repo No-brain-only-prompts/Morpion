@@ -47,6 +47,20 @@ int tableau_plein(char grille[3][3]) {
 }
 
 
+void demander_nom(char nom[30]) {
+    char saisie[100];
+    while (1) {
+        scanf("%99s", saisie);
+        if (strlen(saisie) < 30) {
+            strcpy(nom, saisie);
+            return;
+        }
+        printf("Erreur ! Le nom doit contenir moins de 30 caracteres.\n");
+        printf("Veuillez reessayer : ");
+    }
+}
+
+
 void demander_coordonnees(int *x, int *y) {
     while (1) {
         printf("Entrez X et Y (ex: 1 2) : ");
