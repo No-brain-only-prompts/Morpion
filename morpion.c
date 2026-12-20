@@ -63,7 +63,7 @@ void demander_nom(char nom[30]) {
 
 void demander_coordonnees(int *x, int *y) {
     while (1) {
-        printf("Entrez X et Y (ex: 1 2) : ");
+        printf("Entrez X Y (ex: 1 2) : ");
         if (scanf("%d %d", x, y) != 2) {
             printf("Erreur ! Veuillez entrer deux nombres.\n");
             int c;
