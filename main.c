@@ -27,9 +27,21 @@ int main(void) {
         case 1:
             jeu_joueur();
             break;
-        case 2:
-            jeu_ia();
+        case 2: {
+            int difficulte;
+            printf("\nChoisissez la difficulte :\n");
+            printf("1. Facile\n");
+            printf("2. Moyen\n");
+            printf("Votre choix : ");
+            while (scanf("%d", &difficulte) != 1 ||
+                   difficulte < 1 || difficulte > 2) {
+                printf("Choix invalide. Entrez 1 ou 2 : ");
+                int c;
+                while ((c = getchar()) != '\n' && c != EOF);
+            }
+            jeu_ia(difficulte);
             break;
+        }
         case 3:
             printf("Au revoir !\n");
             return 0;
